@@ -126,6 +126,11 @@ if has_lang go; then
     mod="${mod#./}"; mod="${mod%/}"; [[ "$mod" == "." ]] && mod=""
     dir="$ROOT/${mod:-.}"
     echo "::group::Go module ${mod:-.}"
+    # Compile dependency export data once, up front. Both tools need it, and with a cold
+    # build cache each would compile every dependency itself, in parallel, doubling the
+    # work (measured: 4m20s for both vs 2m15s for one on a 2-core runner). Covers tests
+    # too, since scip-go loads them.
+    (cd "$dir" && go list -export -deps -test ./... > /dev/null) || warn "go list -export failed for ${mod:-.}"
     # scip-go and go-analyzer each load the module on their own; run them side by side.
     # stderr still goes to the log, and a copy is kept for the warning text.
     scip_pid=""
