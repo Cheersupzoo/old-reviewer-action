@@ -4,14 +4,44 @@
  *
  *   prv-pack build --repo o/r --head SHA --base SHA --merge-base SHA \
  *     --scip index.scip[:projectRoot[:utf8|utf16]] ... --analysis go-analysis.json ... \
- *     --diff changes.diff --root . --tool scip-go=v0.2.10 -o prv-out/pack.bin
+ *     --diff changes.diff --root . --tool scip-go=v0.2.10 -o prv-out/pack.bin [--no-schema]
+ *
+ *   GraphQL (gqlgen) and SQL (sqlc) schemas under --root are indexed and linked to their Go
+ *   code unless --no-schema is given.
  *
  *   prv-pack inspect pack.bin [blobKey] [--json]
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { PackReader, bufferSource, bucketOf, type SymTab, type Changed, type SymBucket, type CallsBucket } from '@prv/pack-format';
 import { buildPack, type Analysis, type Encoding, type ScipInput } from './build.ts';
+import { analyzeSchemas } from './schema/index.ts';
+
+/** Directories never worth walking for schema files. */
+const SKIP_DIRS = new Set(['node_modules', 'vendor', 'dist', 'build', 'target', 'prv-out']);
+
+/** Repo-relative paths of the files under `root` (hidden and dependency directories skipped). */
+function walk(root: string, limit = 200_000): string[] {
+  const out: string[] = [];
+  const visit = (rel: string) => {
+    let entries;
+    try {
+      entries = readdirSync(join(root, rel), { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      if (out.length >= limit) return;
+      if (e.name.startsWith('.') && e.name !== '.gqlgen.yml') continue;
+      const p = rel ? `${rel}/${e.name}` : e.name;
+      if (e.isDirectory()) {
+        if (!SKIP_DIRS.has(e.name)) visit(p);
+      } else if (e.isFile()) out.push(p);
+    }
+  };
+  visit('');
+  return out;
+}
 
 function parseArgs(argv: string[]) {
   const pos: string[] = [];
@@ -59,6 +89,25 @@ function build(args: ReturnType<typeof parseArgs>) {
   for (const w of args.opts['warning'] ?? []) warnings.push(w);
   const diffPath = args.one('diff');
   const tools = Object.fromEntries((args.opts['tool'] ?? []).map((t) => t.split('=') as [string, string]));
+  const readFile = (p: string) => {
+    try {
+      return readFileSync(join(root, p), 'utf8');
+    } catch {
+      return undefined;
+    }
+  };
+  let sources: Record<string, string[]> | undefined;
+  if (!args.one('no-schema')) {
+    try {
+      const schema = analyzeSchemas(walk(root), readFile);
+      if (schema) {
+        analyses.push(schema.analysis);
+        sources = schema.sources;
+      }
+    } catch (e) {
+      warnings.push(`schema analysis failed: ${(e as Error).message}`);
+    }
+  }
   const { pack, stats } = buildPack({
     repo: need('repo'),
     headSha: need('head'),
@@ -69,13 +118,8 @@ function build(args: ReturnType<typeof parseArgs>) {
     diff: diffPath && existsSync(diffPath) ? readFileSync(diffPath, 'utf8') : undefined,
     tools,
     warnings,
-    readFile: (p) => {
-      try {
-        return readFileSync(join(root, p), 'utf8');
-      } catch {
-        return undefined;
-      }
-    },
+    sources,
+    readFile,
   });
   const out = args.one('out') ?? 'prv-out/pack.bin';
   mkdirSync(dirname(out), { recursive: true });
