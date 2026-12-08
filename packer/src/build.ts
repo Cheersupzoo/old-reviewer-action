@@ -38,7 +38,11 @@ export interface Analysis {
     ext?: string;
     /** Set on definitions in `documents` files (no SCIP index covers them). */
     kind?: string;
+    /** What to call the kind when SCIP's kinds don't fit ("table", "query :many", "input"). */
+    kindName?: string;
     signature?: string;
+    /** Language of `signature`, when not the tool's (Go or TypeScript). */
+    signatureLang?: string;
     doc?: string;
     local?: boolean;
   }[];
@@ -58,6 +62,8 @@ export interface Analysis {
    * become symbols of their own.
    */
   documents?: { path: string; language: string; occurrences: number[] }[];
+  /** Navigation between targets that aren't calls: "Resolver", "SQL query", "Go model", … */
+  links?: { from: number; to: number; rel: string }[];
   warnings?: string[];
 }
 
@@ -75,6 +81,8 @@ export interface BuildInput {
   readFile: (path: string) => string | undefined;
   generatedAt?: string;
   warnings?: string[];
+  /** Generated file → the files it is generated from. */
+  sources?: Record<string, string[]>;
 }
 
 interface SymRec {
@@ -83,6 +91,7 @@ interface SymRec {
   label: string;
   pkg: string;
   kind: number;
+  kindName?: string;
   local: boolean;
   signature?: string;
   signatureLang?: string;
@@ -94,6 +103,7 @@ interface SymRec {
   external?: ExternalRef;
   callers: CallEdge[];
   callees: CallEdge[];
+  related?: { rel: string; s: number }[];
 }
 
 const KIND_BY_NAME: Record<string, number> = {
@@ -106,6 +116,7 @@ const KIND_BY_NAME: Record<string, number> = {
   variable: 61,
   constant: 8,
   class: 7,
+  enum: 11,
 };
 
 const joinPath = (root: string, p: string) => (root ? `${root.replace(/\/$/, '')}/${p}` : p);
@@ -317,9 +328,10 @@ export function buildPack(input: BuildInput): { pack: Buffer; stats: Record<stri
         r.name = t.name.split('.').at(-1) ?? t.name;
         r.label = t.local ? r.name : t.name;
         r.kind = KIND_BY_NAME[t.kind ?? ''] ?? 0;
+        if (t.kindName) r.kindName = t.kindName;
         if (t.signature) {
           r.signature = t.signature;
-          r.signatureLang = an.tool.startsWith('go') ? 'go' : 'typescript';
+          r.signatureLang = t.signatureLang ?? (an.tool.startsWith('go') ? 'go' : 'typescript');
         }
         if (t.doc) r.docs = t.doc.trim();
         const endCol = t.def.endCol === undefined ? col + r.name.length : toUtf16(t.def.file, t.def.line, t.def.endCol, enc);
@@ -389,6 +401,14 @@ export function buildPack(input: BuildInput): { pack: Buffer; stats: Record<stri
       }
       occs.sort((a, b) => a[0]! - b[0]! || a[1]! - b[1]!);
       shard.occ = occs.flat();
+    }
+
+    for (const l of an.links ?? []) {
+      const from = targetSym[l.from];
+      const to = targetSym[l.to];
+      if (from === undefined || to === undefined || from === to) continue;
+      const r = syms[from]!;
+      if (!r.related?.some((x) => x.s === to && x.rel === l.rel)) (r.related ??= []).push({ rel: l.rel, s: to });
     }
 
     for (const fn of an.functions) {
@@ -509,6 +529,7 @@ export function buildPack(input: BuildInput): { pack: Buffer; stats: Record<stri
         symbol: s.key,
         label: s.label,
         kind: s.kind,
+        ...(s.kindName ? { kindName: s.kindName } : {}),
         ...(s.signature ? { signature: s.signature } : {}),
         ...(s.signatureLang ? { signatureLang: s.signatureLang } : {}),
         ...(s.docs ? { docs: s.docs } : {}),
@@ -517,6 +538,7 @@ export function buildPack(input: BuildInput): { pack: Buffer; stats: Record<stri
         implementedBy: [...s.implBy],
         refCount: s.refs.length,
         ...(s.external ? { external: s.external } : {}),
+        ...(s.related ? { related: s.related } : {}),
       };
       if (s.refs.length) refsB[i] = s.refs;
       if (s.callers.length || s.callees.length) {
@@ -529,6 +551,7 @@ export function buildPack(input: BuildInput): { pack: Buffer; stats: Record<stri
     w.add(`calls:${b}`, callsB);
   }
   w.add('changed', changed);
+  if (input.sources && Object.keys(input.sources).length) w.add('sources', input.sources);
 
   const languages = [...new Set([...shards.values()].map((s) => s.language))].sort();
   const pack = w.finish({

@@ -1,0 +1,255 @@
+
+R
+scip-go0.2.10--output5../../indexer/packer/test/fixtures/schema-sample.scip5file:///home/user/old-reviewer/fixtures/schema-sample ×
+db/gen/db.goRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/BB6scip-go gomod github.com/golang/go/src go1.22 context/B^Jscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Row#BZ cOscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Row#Scan.BRlocal 0B
+_Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B
+	Z
+ dPscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#Exec.BR=B6scip-go gomod github.com/golang/go/src go1.22 context/BJ>scip-go gomod github.com/golang/go/src go1.22 context/Context#BhTscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#QueryRow.B	R6B6scip-go gomod github.com/golang/go/src go1.22 context/B
+J>scip-go gomod github.com/golang/go/src go1.22 context/Context#BVJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Row#B36`Nscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#BR^Lscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/New().BR)ZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#BZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#B%p
+Lscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/New().(2New:"go*func New() *Queriesñ
+Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#(2DBTX:™"go*’type DBTX interface {
+    Exec(context.Context, string, ...interface{}) (int64, error)
+    QueryRow(context.Context, string, ...interface{}) Row
+}«
+Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#QueryRow.(C2QueryRow:G"go*Afunc (DBTX).QueryRow(context.Context, string, ...interface{}) RowÌ
+Nscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#"R
+Nscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#(12Queries:"go*type Queries struct{}ˆ
+Jscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Row#(2Row:3"go*-type Row interface{ Scan(dest ...any) error }ƒ
+Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Row#Scan.(C2Scan:("go*"func (Row).Scan(dest ...any) errorª
+Pscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#Exec.(C2Exec:N"go*Hfunc (DBTX).Exec(context.Context, string, ...interface{}) (int64, error)b
+Fscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/(#2gen:"go*package gen'
+local 0(=2dest:"go*var dest []any"go0ø
+db/gen/models.goRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/B?3scip-go gomod github.com/golang/go/src go1.22 time/BdRscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatus#BRmYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatusPending.B	R	+^Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatus#B	mYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatusShipped.B
+R
++^Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatus#B
+`Lscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#B
+Z cOscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#ID.BR'gSscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#UserID.BR1gSscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#Status.BR/^Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatus#B_Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#B	Z bNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#ID.BR(dPscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#Name.BR,iUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#CreatedAt.B
+R8?3scip-go gomod github.com/golang/go/src go1.22 time/BD8scip-go gomod github.com/golang/go/src go1.22 time/Time#BeQscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#Email.BR.u
+Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#ID.(2ID:"go*struct field ID stringt
+Nscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#ID.(2ID:"go*struct field ID string•
+Lscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#(12Order:»"go*´type Order struct {
+    ID     string      "db:\"id\" json:\"id\""
+    UserID string      "db:\"user_id\" json:\"user_id\""
+    Status OrderStatus "db:\"status\" json:\"status\""
+}
+Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#UserID.(2UserID: "go*struct field UserID stringŒ
+Uscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#CreatedAt.(2	CreatedAt:&"go* struct field CreatedAt time.Time©
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatusShipped.(2OrderStatusShipped:6"go*0const OrderStatusShipped OrderStatus = "shipped"‚
+Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatus#(62OrderStatus:"go*type OrderStatus stringz
+Pscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#Name.(2Name:"go*struct field Name string©
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/OrderStatusPending.(2OrderStatusPending:6"go*0const OrderStatusPending OrderStatus = "pending"†
+Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Order#Status.(2Status:%"go*struct field Status OrderStatusÍ
+Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#(12User:õ"go*îtype User struct {
+    ID        string    "db:\"id\" json:\"id\""
+    Name      string    "db:\"name\" json:\"name\""
+    CreatedAt time.Time "db:\"created_at\" json:\"created_at\""
+    Email     *string   "db:\"email\" json:\"email\""
+}~
+Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/User#Email.(2Email: "go*struct field Email *string"go0ë
+db/gen/querier.goRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/BB6scip-go gomod github.com/golang/go/src go1.22 context/BbNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#BZ
+ jVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#GetUser.BRElocal 0B	B6scip-go gomod github.com/golang/go/src go1.22 context/BJ>scip-go gomod github.com/golang/go/src go1.22 context/Context#Blocal 1B WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B!%local 2B')]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#B3=mYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#ListOrders.BRBlocal 3BB6scip-go gomod github.com/golang/go/src go1.22 context/BJ>scip-go gomod github.com/golang/go/src go1.22 context/Context#Blocal 4B!#WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B$(`Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/ListOrdersRow#B-:mYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#RenameUser.B	R	Elocal 5B	B6scip-go gomod github.com/golang/go/src go1.22 context/B	J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B	local 6B	!#WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B	$(local 7B	*-cWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#B	.>ZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#BZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#Bd
+Hscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/_.(=2_:"go*var _ Querier×
+Nscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#(2Querier:ù"go*òtype Querier interface {
+    GetUser(ctx context.Context, db DBTX, id string) (GetUserRow, error)
+    ListOrders(ctx context.Context, db DBTX) ([]ListOrdersRow, error)
+    RenameUser(ctx context.Context, db DBTX, arg RenameUserParams) error
+}Á
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#ListOrders.(C2
+ListOrders:V"go*Pfunc (Querier).ListOrders(ctx context.Context, db DBTX) ([]ListOrdersRow, error)Ä
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#RenameUser.(C2
+RenameUser:Y"go*Sfunc (Querier).RenameUser(ctx context.Context, db DBTX, arg RenameUserParams) error¾
+Vscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#GetUser.(C2GetUser:Y"go*Sfunc (Querier).GetUser(ctx context.Context, db DBTX, id string) (GetUserRow, error)'
+local 3(=2ctx:"go*var ctx Context"
+local 4(=2db:"go*var db DBTX'
+local 5(=2ctx:"go*var ctx Context"
+local 6(=2db:"go*var db DBTX0
+local 7(=2arg:"go*var arg RenameUserParams'
+local 0(=2ctx:"go*var ctx Context"
+local 1(=2db:"go*var db DBTX$
+local 2(=2id:"go*var id string"go0†B
+db/gen/users.sql.goRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/BB6scip-go gomod github.com/golang/go/src go1.22 context/BbNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/getUser.BZ eQscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#BZ hTscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#ID.BRjVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Name.BRkWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Email.BRlocal 0BZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#B	lXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#GetUser().BZ local 1BB6scip-go gomod github.com/golang/go/src go1.22 context/B%J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B&-local 2B/1WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B26local 3B8:]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#BDNlocal 4Blocal 2B
+`Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#QueryRow.Blocal 1BZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/getUser.B local 3B"$local 5B]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Blocal 6Blocal 4B[Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Row#Scan.Blocal 5B`Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#ID.Blocal 5BbVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Name.Blocal 5B"#cWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Email.B$)local 5B	local 6BeQscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/listOrders.BZ hTscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/ListOrdersRow#BZ  kWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/ListOrdersRow#ID.BR
+local 7B"ZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#B"	o[scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#ListOrders().B"Z"% local 8B" B6scip-go gomod github.com/golang/go/src go1.22 context/B"!(J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B")0local 9B"24WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B"59`Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/ListOrdersRow#B">Klocal 10B#local 9B#\Pscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#Exec.B#local 8B#]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/listOrders.B#"local 10B$eQscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/renameUser.B'Z') kWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#B+Z+. p\scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#Name.B,R,nZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#ID.B-R-local 11B0ZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#B0	o[scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#RenameUser().B0Z03 local 12B0 B6scip-go gomod github.com/golang/go/src go1.22 context/B0!(J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B0)0local 13B024WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B059local 14B0;>cWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#B0?Olocal 15B1local 13B1\Pscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#Exec.B1local 12B1]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/renameUser.B1"local 14B1$'h\scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#Name.B1(,local 14B1.1fZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#ID.B124local 15B2„
+Wscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Email.(2Email: "go*struct field Email *string²
+Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/listOrders.(2
+listOrders:O"go*Iconst listOrders untyped string = "-- name: ListOrders :many\nSELECT 1\n"¦
+[scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#RenameUser()."]
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#RenameUser.(2
+RenameUser:Z"go*Tfunc (*Queries).RenameUser(ctx context.Context, db DBTX, arg RenameUserParams) error•
+Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/ListOrdersRow#(12ListOrdersRow:,"go*&type ListOrdersRow struct{ ID string }}
+Wscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/ListOrdersRow#ID.(2ID:"go*struct field ID stringµ
+Wscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#(12RenameUserParams:F"go*@type RenameUserParams struct {
+    Name string
+    ID   string
+}€
+Zscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#ID.(2ID:"go*struct field ID stringz
+Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#ID.(2ID:"go*struct field ID string€
+Vscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Name.(2Name:"go*struct field Name string£
+[scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#ListOrders()."]
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#ListOrders.(2
+ListOrders:W"go*Qfunc (*Queries).ListOrders(ctx context.Context, db DBTX) ([]ListOrdersRow, error)·
+Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#(12
+GetUserRow:T"go*Ntype GetUserRow struct {
+    ID    string
+    Name  string
+    Email *string
+}†
+\scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#Name.(2Name:"go*struct field Name stringÊ
+Nscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/getUser.(2getUser:m"go*gconst getUser untyped string = "-- name: GetUser :one\nSELECT u.id, u.name, email\nFROM users u\nWHE...
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Queries#GetUser()."Z
+Vscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#GetUser.(2GetUser:Z"go*Tfunc (*Queries).GetUser(ctx context.Context, db DBTX, id string) (GetUserRow, error)Ò
+Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/renameUser.(2
+renameUser:o"go*iconst renameUser untyped string = "-- name: RenameUser :exec\nUPDATE users SET name = $1 WHERE id = $2\n"$
+local 0(=2q:"go*var q *Queries#
+local 4(=2row:"go*var row Row'
+local 8(=2ctx:"go*var ctx Context&
+local 10(=2err:"go*var err error%
+local 11(=2q:"go*var q *Queries'
+local 1(=2ctx:"go*var ctx Context$
+local 7(=2q:"go*var q *Queries"
+local 9(=2db:"go*var db DBTX&
+local 15(=2err:"go*var err error"
+local 2(=2db:"go*var db DBTX%
+local 6(=2err:"go*var err error$
+local 3(=2id:"go*var id string&
+local 5(=2i:"go*var i GetUserRow(
+local 12(=2ctx:"go*var ctx Context#
+local 13(=2db:"go*var db DBTX1
+local 14(=2arg:"go*var arg RenameUserParams"go0³+
+graph/generated.goQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/BB6scip-go gomod github.com/golang/go/src go1.22 context/BfRscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#BZ
+ o[scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#Mutation.B	RbVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#BlXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#Query.BR_Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#B	kWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#User.B	R	^Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#B	jVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#BZ uascip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#RenameUser.BRFlocal 0BB6scip-go gomod github.com/golang/go/src go1.22 context/BJ>scip-go gomod github.com/golang/go/src go1.22 context/Context#Blocal 1B!&aUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#B'6VJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B:>gSscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#BZ lXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#User.BR4local 2B	B6scip-go gomod github.com/golang/go/src go1.22 context/B
+J>scip-go gomod github.com/golang/go/src go1.22 context/Context#Blocal 3BVJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B(,mYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#Users.BR,local 4B
+B6scip-go gomod github.com/golang/go/src go1.22 context/BJ>scip-go gomod github.com/golang/go/src go1.22 context/Context#BVJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B $fRscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#BZ mYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#Orders.BRGlocal 5BB6scip-go gomod github.com/golang/go/src go1.22 context/BJ>scip-go gomod github.com/golang/go/src go1.22 context/Context#Blocal 6B VJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B"&local 7B(-WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#B:? 
+[scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#Mutation.(C2Mutation:5"go*/func (ResolverRoot).Mutation() MutationResolver
+Wscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#User.(C2User:-"go*'func (ResolverRoot).User() UserResolverÖ
+Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#(2UserResolver:p"go*jtype UserResolver interface {
+    Orders(ctx context.Context, obj *User, first *int32) ([]*Order, error)
+}”
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#Query.(C2Query:/"go*)func (ResolverRoot).Query() QueryResolverø
+Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#(2QueryResolver:"go*ˆtype QueryResolver interface {
+    User(ctx context.Context, id string) (*User, error)
+    Users(ctx context.Context) ([]*User, error)
+}²
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#User.(C2User:N"go*Hfunc (QueryResolver).User(ctx context.Context, id string) (*User, error)Ý
+Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#(2ResolverRoot:w"go*qtype ResolverRoot interface {
+    Mutation() MutationResolver
+    Query() QueryResolver
+    User() UserResolver
+}Ö
+ascip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#RenameUser.(C2
+RenameUser:c"go*]func (MutationResolver).RenameUser(ctx context.Context, input RenameUserInput) (*User, error)¬
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#Users.(C2Users:F"go*@func (QueryResolver).Users(ctx context.Context) ([]*User, error)e
+Escip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/(#2graph:"go*package graphá
+Vscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#(2MutationResolver:s"go*mtype MutationResolver interface {
+    RenameUser(ctx context.Context, input RenameUserInput) (*User, error)
+}Ç
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#Orders.(C2Orders:`"go*Zfunc (UserResolver).Orders(ctx context.Context, obj *User, first *int32) ([]*Order, error)3
+local 1(=2input:"go*var input RenameUserInput'
+local 2(=2ctx:"go*var ctx Context$
+local 3(=2id:"go*var id string'
+local 4(=2ctx:"go*var ctx Context'
+local 5(=2ctx:"go*var ctx Context%
+local 6(=2obj:"go*var obj *User*
+local 7(=2first:"go*var first *int32'
+local 0(=2ctx:"go*var ctx Context"go0À
+graph/models_gen.goQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/BRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/scalar`/B_Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#B
+Z	 bNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#ID.BRfRscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#Status.BR#]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatus#BiUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#BZ lXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#ID.BRnZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#Name.BR^Jscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B	Z aMscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#ID.BR"cOscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#Name.BR$hTscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#CreatedAt.B
+R)RFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/scalar`/BWKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/scalar`/Time#BcQscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatus#BRlXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatusPending.BR+]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatus#BlXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatusShipped.BR+]Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatus#Bt
+Nscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#ID.(2ID:"go*struct field ID string„
+Zscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#Name.(2Name:"go*struct field Name strings
+Mscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#ID.(2ID:"go*struct field ID string
+Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#CreatedAt.(2	CreatedAt:("go*"struct field CreatedAt scalar.Time¨
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatusPending.(2OrderStatusPending:6"go*0const OrderStatusPending OrderStatus = "PENDING"Á
+Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#(12Order:i"go*ctype Order struct {
+    ID     string      "json:\"id\""
+    Status OrderStatus "json:\"status\""
+}ó
+Jscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#(12User:œ"go*•type User struct {
+    ID        string      "json:\"id\""
+    Name      string      "json:\"name\""
+    CreatedAt scalar.Time "json:\"createdAt\""
+}y
+Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#Name.(2Name:"go*struct field Name string¨
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatusShipped.(2OrderStatusShipped:6"go*0const OrderStatusShipped OrderStatus = "SHIPPED"…
+Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#Status.(2Status:%"go*struct field Status OrderStatus
+Qscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/OrderStatus#(62OrderStatus:"go*type OrderStatus stringÏ
+Uscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#(12RenameUserInput:c"go*]type RenameUserInput struct {
+    ID   string "json:\"id\""
+    Name string "json:\"name\""
+}~
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#ID.(2ID:"go*struct field ID string"go0Œ3
+resolver/root.goRHscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/BRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/BQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/BaMscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#B	Z
+ cOscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#q.BRRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/BZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#BdPscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#db.B	R	RFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/B	WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#B	hVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/queryResolver#BR*wcscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/queryResolver#userResolver.B(R(aUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#B(kYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#BR-zfscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#userResolver.B+R+aUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#B+local 0BYMscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#B	iUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#Query().BZ QEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/B_Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#B*bVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/queryResolver#B	aUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#B$cWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#q.B%&local 0B()[Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#q.B*+dXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#db.B-/local 0B12\Pscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#db.B35local 1BYMscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#B	lXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#Mutation().BZ QEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/BbVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#B 0eYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#B	aUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#B'cWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#q.B()local 1B+,[Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#q.B-.dXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#db.B02local 1B45\Pscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#db.B68local 2BYMscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#B	fTscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#User().BRIQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/B^Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#B(fZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#B3Dlocal 2BEF§
+fscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#userResolver.(2userResolver:-"go*'struct field userResolver *userResolverî
+Mscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#"V
+Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#(12Root:="go*7type Root struct {
+    q  gen.Querier
+    db gen.DBTX
+}é
+Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#User()."[
+Wscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#User.(2User:,"go*&func (*Root).User() graph.UserResolverx
+Pscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#db.(2db:"go*struct field db gen.DBTXô
+Vscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/queryResolver#"W
+Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#(12queryResolver:0"go**type queryResolver struct{ *userResolver }¤
+cscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/queryResolver#userResolver.(2userResolver:-"go*'struct field userResolver *userResolverÙ
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#"Z
+Vscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#"W
+Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#(12mutationResolver:3"go*-type mutationResolver struct{ *userResolver }î
+Uscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#Query()."\
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#Query.(2Query:."go*(func (*Root).Query() graph.QueryResolverý
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#Mutation()."_
+[scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#Mutation.(2Mutation:4"go*.func (*Root).Mutation() graph.MutationResolvern
+Hscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/(#2resolver:"go*package resolverx
+Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#q.(2q: "go*struct field q gen.Querier!
+local 0(=2r:"go*var r *Root!
+local 1(=2r:"go*var r *Root!
+local 2(=2r:"go*var r *Root"go0ŸI
+resolver/user.goRHscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/BB6scip-go gomod github.com/golang/go/src go1.22 context/B	RFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/BQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/BiUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#B	Z	 kWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#q.B
+R
+RFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/B
+ZNscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#B
+lXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#db.BRRFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/BWKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/DBTX#BlZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#BR&s_scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#Root.B $R$YMscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/Root#B $local 0BaUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#B	p\scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#User().BZ local 1BB6scip-go gomod github.com/golang/go/src go1.22 context/B 'J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B(/local 2B13QEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/B>CVJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#BDHlocal 3Blocal 4Blocal 0BcWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#q.BbVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#GetUser.Blocal 1Blocal 0BdXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#db.B local 2B"$local 4Blocal 4BQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/B	VJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#BYMscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#ID.Blocal 3B`Tscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#ID.B[Oscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#Name.B"local 3B$%bVscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/GetUserRow#Name.B&*local 5BaUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#B	q]scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#Users().BZ local 6B B6scip-go gomod github.com/golang/go/src go1.22 context/B!(J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B)0QEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/B6;VJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B<@local 7BeYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#B	zfscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#RenameUser().B%Z! local 8B&)B6scip-go gomod github.com/golang/go/src go1.22 context/B*1J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B29local 9B;@QEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/BAFaUscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#BGVQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/BZ_VJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B`dlocal 10Blocal 7BcWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#q.BeYscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/Querier#RenameUser.Blocal 8Blocal 7B dXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#db.B!#RFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/B%(cWscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#B)9fZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#ID.B:<local 9B>CdXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#ID.BDFh\scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/db/gen`/RenameUserParams#Name.BHLlocal 9BNSfZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#Name.BTXlocal 10B\_local 10Blocal 7B 	h\scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#User().B 
+local 8B local 9B dXscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/RenameUserInput#ID.B local 11B#fZscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#B#	wcscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#Orders().B#"Z#% local 12B##&B6scip-go gomod github.com/golang/go/src go1.22 context/B#'.J>scip-go gomod github.com/golang/go/src go1.22 context/Context#B#/6local 13B#8;QEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/B#=BVJscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/User#B#CGlocal 14B#INQEscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/B#[`WKscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/Order#B#af‡
+Uscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#"W
+Sscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#(12userResolver:E"go*?type userResolver struct {
+    q  gen.Querier
+    db gen.DBTX
+}Ï
+Zscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#"V
+Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/ResolverRoot#"V
+Rscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#(12userFieldResolver:,"go*&type userFieldResolver struct{ *Root }š
+\scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#User()."\
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#User.(2User:T"go*Nfunc (*userResolver).User(ctx context.Context, id string) (*graph.User, error)•
+]scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#Users()."]
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/QueryResolver#Users.(2Users:L"go*Ffunc (*userResolver).Users(ctx context.Context) ([]*graph.User, error)€
+Wscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#q.(2q: "go*struct field q gen.QuerierÂ
+cscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#Orders()."]
+Yscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/UserResolver#Orders.(2Orders:r"go*lfunc (*userFieldResolver).Orders(ctx context.Context, obj *graph.User, first *int32) ([]*graph.Order, error)€
+Xscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userResolver#db.(2db:"go*struct field db gen.DBTXˆ
+_scip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/userFieldResolver#Root.(2Root:"go*struct field Root *RootÏ
+fscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/resolver`/mutationResolver#RenameUser()."e
+ascip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/graph`/MutationResolver#RenameUser.(2
+RenameUser:p"go*jfunc (*mutationResolver).RenameUser(ctx context.Context, input graph.RenameUserInput) (*graph.User, error)&
+local 10(=2err:"go*var err error/
+local 11(=2r:"go*var r *userFieldResolver&
+local 13(=2obj:"go*var obj *User)
+local 0(=2r:"go*var r *userResolver'
+local 1(=2ctx:"go*var ctx Context-
+local 7(=2r:"go*var r *mutationResolver'
+local 8(=2ctx:"go*var ctx Context(
+local 12(=2ctx:"go*var ctx Context$
+local 2(=2id:"go*var id string'
+local 6(=2ctx:"go*var ctx Context3
+local 9(=2input:"go*var input RenameUserInput&
+local 3(=2u:"go*var u GetUserRow%
+local 4(=2err:"go*var err error)
+local 5(=2r:"go*var r *userResolver+
+local 14(=2first:"go*var first *int32"go0Ã
+scalar/time.goPFscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/scalar`/B?3scip-go gomod github.com/golang/go/src go1.22 time/B_Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/scalar`/Time#B	Z ?3scip-go gomod github.com/golang/go/src go1.22 time/B
+D8scip-go gomod github.com/golang/go/src go1.22 time/Time#BÅ
+Kscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/scalar`/Time#Time is a GraphQL DateTime.(12Time:Q"go*Ktype Time struct {
+    wall uint64
+    ext  int64
+    loc  *time.Location
+}h
+Fscip-go gomod example.com/shop 6a7d6e638113 `example.com/shop/scalar`/(#2scalar:"go*package scalar"go0

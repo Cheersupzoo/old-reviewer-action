@@ -99,6 +99,15 @@ jobs:
   components, and fills in occurrences for components scip-typescript didn't index. It uses the
   project's svelte2tsx if installed, else the pinned one. Install dependencies first so imports
   resolve.
+- **GraphQL and SQL (gqlgen, sqlc):** found from the repo's `gqlgen.yml` and `sqlc.yaml` /
+  `sqlc.json`, with nothing to configure. The packer indexes the schema files (types, fields,
+  enums and directives in `.graphql` / `.gql`; tables, columns and enum types in migrations; sqlc
+  queries) and links them to Go: a schema field to its resolver interface method and the methods
+  that implement it, types and scalars to Go types, a sqlc query to its `Queries` and `Querier`
+  methods, tables to sqlc's models. Call edges run field → resolver and Go method → SQL query →
+  tables, so a trace goes from an API field down to the tables it uses. Generated files are
+  mapped to the files they're generated from. Go links need `go` in `languages`. Turn it off
+  with `--no-schema` on `packer build`.
 - **Debug a pack:** `node packer/dist/index.js inspect pack.bin [blobKey]`.
 
 ## Pinned tools
@@ -127,4 +136,4 @@ its `SHA256SUMS`. Until then, runs keep using the old binary.
 | `run.sh` | the pipeline; runnable locally with `HEAD_SHA= BASE_SHA= REPO= ./run.sh` |
 | `go-analyzer/` | Go: function ranges, VTA call graph, external symbol docs → JSON |
 | `ts-analyzer/` | TS/JS/JSX/Svelte: function ranges, call edges → JSON (same schema); occurrences for `.svelte` files |
-| `packer/` | merges SCIP + analyzer JSON + git diff → `pack.bin`; `dist/` is committed |
+| `packer/` | merges SCIP + analyzer JSON + git diff → `pack.bin`; indexes gqlgen / sqlc schemas (`src/schema/`); `dist/` is committed |
