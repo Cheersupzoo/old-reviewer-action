@@ -134,6 +134,6 @@ its `SHA256SUMS`. Until then, runs keep using the old binary.
 |---|---|
 | `action.yml` | composite action (thin wrapper around `run.sh`) |
 | `run.sh` | the pipeline; runnable locally with `HEAD_SHA= BASE_SHA= REPO= ./run.sh` |
-| `go-analyzer/` | Go: function ranges, VTA call graph, external symbol docs → JSON |
+| `go-analyzer/` | Go: function ranges, VTA call graph (tests included, run with `-tests`), external symbol docs → JSON |
 | `ts-analyzer/` | TS/JS/JSX/Svelte: function ranges, call edges → JSON (same schema); occurrences for `.svelte` files |
 | `packer/` | merges SCIP + analyzer JSON + git diff → `pack.bin`; indexes gqlgen / sqlc schemas (`src/schema/`); `dist/` is committed |

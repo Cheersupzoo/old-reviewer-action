@@ -13964,7 +13964,7 @@ function paramTypes(params) {
   return types;
 }
 
-// src/schema/gql.ts
+// ../../packages/schema/src/gql.ts
 var DEF_KEYWORDS = /* @__PURE__ */ new Set([
   "type",
   "interface",
@@ -14072,12 +14072,34 @@ function parseGql(text) {
       }
     }
   };
+  const textOf = (from, to) => {
+    let out = "";
+    let depth = 0;
+    let prev;
+    for (let k = from; k < to; k++) {
+      const t = toks[k];
+      const v = t.t === "string" ? JSON.stringify(t.v) : t.v;
+      const ends = prev && (prev.t !== "punct" || /^[\]})]$/.test(prev.v));
+      const starts = t.t !== "punct" || /^[[{$@]$/.test(t.v);
+      if (prev?.t === "punct" && prev.v === ":") out += " ";
+      else if (ends && starts) out += depth > 0 && t.v !== "@" ? ", " : " ";
+      if (t.t === "punct" && /^[[{(]$/.test(t.v)) depth++;
+      else if (t.t === "punct" && /^[\]})]$/.test(t.v)) depth--;
+      out += v;
+      prev = t;
+    }
+    return out;
+  };
   const directives = (d) => {
+    const out = [];
     while (isP2("@") && isN(void 0, 1)) {
+      const from = i2;
       d.directiveRefs.push(nameOf(at(1)));
       i2 += 2;
       if (isP2("(")) skipBalanced();
+      out.push(textOf(from, i2));
     }
+    return out;
   };
   const typeRef = (d) => {
     let s = "";
@@ -14091,12 +14113,15 @@ function parseGql(text) {
     return s;
   };
   const value = () => {
+    const from = i2;
     if (isP2("[") || isP2("{") || isP2("(")) skipBalanced();
     else if (isP2("$")) i2 += 2;
     else i2++;
+    return textOf(from, i2);
   };
   const args = (d) => {
-    if (!isP2("(")) return;
+    const out = [];
+    if (!isP2("(")) return out;
     i2++;
     while (i2 < toks.length && !isP2(")")) {
       if (at().t === "string") i2++;
@@ -14104,18 +14129,21 @@ function parseGql(text) {
         i2++;
         continue;
       }
+      const a = { ...nameOf(at()), type: "", directives: [] };
       i2++;
       if (isP2(":")) {
         i2++;
-        typeRef(d);
+        a.type = typeRef(d);
       }
       if (isP2("=")) {
         i2++;
-        value();
+        a.default = value();
       }
-      directives(d);
+      a.directives = directives(d);
+      out.push(a);
     }
     i2++;
+    return out;
   };
   const recover = () => {
     const startsDef = (k) => isN(void 0, k) && DEF_KEYWORDS.has(at(k).v) && (isN(void 0, k + 1) || isP2("{", k + 1));
@@ -14151,6 +14179,9 @@ function parseGql(text) {
       ...doc ? { doc } : {},
       fields: [],
       values: [],
+      members: [],
+      implements: [],
+      directives: [],
       typeRefs: [],
       directiveRefs: [],
       endLine: nameTok.line
@@ -14168,18 +14199,20 @@ function parseGql(text) {
       if (isP2("&")) i2++;
       while (isN() && !DEF_KEYWORDS.has(at().v)) {
         d.typeRefs.push(nameOf(at()));
+        d.implements.push(at().v);
         i2++;
         if (isP2("&")) i2++;
         else break;
       }
     }
-    directives(d);
+    d.directives = directives(d);
     if (kind === "union") {
       if (isP2("=")) {
         i2++;
         if (isP2("|")) i2++;
         while (isN()) {
           d.typeRefs.push(nameOf(at()));
+          d.members.push(at().v);
           i2++;
           if (isP2("|")) i2++;
           else break;
@@ -14216,22 +14249,30 @@ function parseGql(text) {
         continue;
       }
       if (kind === "enum") {
-        d.values.push({ ...nameOf(ft), ...fdoc ? { doc: fdoc } : {} });
-        directives(d);
+        d.values.push({ ...nameOf(ft), ...fdoc ? { doc: fdoc } : {}, directives: directives(d) });
         continue;
       }
-      args(d);
+      const fargs = args(d);
       let type = "";
       if (isP2(":")) {
         i2++;
         type = typeRef(d);
       }
+      let def;
       if (isP2("=")) {
         i2++;
-        value();
+        def = value();
       }
-      directives(d);
-      d.fields.push({ ...nameOf(ft), endLine: toks[i2 - 1].endLine, type, ...fdoc ? { doc: fdoc } : {} });
+      const fdirs = directives(d);
+      d.fields.push({
+        ...nameOf(ft),
+        endLine: toks[i2 - 1].endLine,
+        type,
+        args: fargs,
+        ...def !== void 0 ? { default: def } : {},
+        directives: fdirs,
+        ...fdoc ? { doc: fdoc } : {}
+      });
     }
     d.endLine = at()?.line ?? toks.at(-1)?.endLine ?? d.line;
     if (isP2("}")) i2++;
@@ -14239,7 +14280,7 @@ function parseGql(text) {
   return defs;
 }
 
-// src/schema/sql.ts
+// ../../packages/schema/src/sql.ts
 function tokenizeSql(text, firstLine = 0) {
   const out = [];
   let line = firstLine;
@@ -14291,7 +14332,13 @@ function tokenizeSql(text, firstLine = 0) {
       }
       const startLine = line;
       for (let k = i2; k < j; k++) if (text[k] === "\n") newline(k);
-      out.push({ t: "str", v: "", line: startLine, col, endCol: line === startLine ? col + j - i2 : col + 1 });
+      out.push({
+        t: "str",
+        v: text.slice(i2, j),
+        line: startLine,
+        col,
+        endCol: line === startLine ? col + j - i2 : col + 1
+      });
       i2 = j;
       continue;
     }
