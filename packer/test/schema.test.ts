@@ -12,8 +12,8 @@ import {
 import { buildPack, type Analysis } from '../src/build.ts';
 import { analyzeSchemas, globRe } from '../src/schema/index.ts';
 import { paramTypes, scanGo } from '../src/schema/go-scan.ts';
-import { parseGql } from '../src/schema/gql.ts';
-import { SqlSchema } from '../src/schema/sql.ts';
+import { parseGql } from '@prv/schema/gql';
+import { SqlSchema } from '@prv/schema/sql';
 
 const repoRoot = join(import.meta.dirname, '../../..');
 const fx = (n: string) => join(import.meta.dirname, 'fixtures', n);

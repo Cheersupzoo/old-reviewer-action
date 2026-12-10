@@ -127,6 +127,7 @@ if has_lang go; then
     dir="$ROOT/${mod:-.}"
     echo "::group::Go module ${mod:-.}"
     # scip-go and go-analyzer each load the module on their own; run them side by side.
+    # -tests keeps calls from _test.go files so the viewer can show which tests reach a change.
     # stderr still goes to the log, and a copy is kept for the warning text.
     scip_pid=""
     if [[ -x "$GOBIN/scip-go" ]]; then
@@ -134,7 +135,7 @@ if has_lang go; then
       scip_pid=$!
     fi
     if [[ -x "$GOBIN/prv-go-analyzer" ]]; then
-      "$GOBIN/prv-go-analyzer" -dir "$dir" -root "$ROOT" -o "$WORK/go-$n.json" 2> >(tee "$WORK/go-$n.json.err" >&2)
+      "$GOBIN/prv-go-analyzer" -dir "$dir" -root "$ROOT" -tests -o "$WORK/go-$n.json" 2> >(tee "$WORK/go-$n.json.err" >&2)
       rc=$?
       if [[ $rc -eq 0 ]]; then
         args+=(--analysis "$WORK/go-$n.json")

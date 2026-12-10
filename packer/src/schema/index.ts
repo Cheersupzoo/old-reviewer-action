@@ -14,8 +14,8 @@
 import { parse as parseYaml } from 'yaml';
 import type { Analysis } from '../build.ts';
 import { paramTypes, scanGo, type GoDecl, type GoMember } from './go-scan.ts';
-import { parseGql, type GqlDef } from './gql.ts';
-import { SqlSchema } from './sql.ts';
+import { parseGql, type GqlDef } from '@prv/schema/gql';
+import { SqlSchema } from '@prv/schema/sql';
 
 type Target = Analysis['targets'][number];
 
